@@ -1,0 +1,25 @@
+# Dependencies (installed fresh inside the image)
+node_modules/
+
+# Environment secrets — never bake credentials into an image
+.env
+
+# Generated test output — mounted as volumes at runtime instead
+playwright-report/
+allure-report/
+allure-results/
+test-results/
+blob-report/
+
+# Git metadata (not needed at runtime)
+.git/
+.github/
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# Local Playwright browser cache
+.playwright/

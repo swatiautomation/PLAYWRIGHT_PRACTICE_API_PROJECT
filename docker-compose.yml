@@ -1,0 +1,26 @@
+services:
+  playwright-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner       # selects the final multi-stage target
+    image: playwright-api-tests:latest
+
+    # Load .env when present; fall back to inline defaults so the
+    # container works out-of-the-box without any local setup.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      BASE_URL: ${BASE_URL:-https://restful-booker.herokuapp.com}
+      API_USERNAME: ${API_USERNAME:-admin}
+      API_PASSWORD: ${API_PASSWORD:-password123}
+
+    # Mount the Allure HTML report directory so it is accessible
+    # on the host after the container exits.
+    # Open: allure-report/index.html
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./allure-report:/app/allure-report
+
+    restart: "no"

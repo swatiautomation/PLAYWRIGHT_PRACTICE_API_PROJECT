@@ -8,7 +8,7 @@ const libDir = join(__dirname, "node_modules/allure-commandline/dist/lib");
 const classpath = readdirSync(libDir)
   .filter((f) => f.endsWith(".jar"))
   .map((f) => join(libDir, f))
-  .join(";");
+  .join(process.platform === "win32" ? ";" : ":");
 
 const args = process.argv.slice(2);
 const result = spawnSync("java", ["-cp", classpath, "io.qameta.allure.CommandLine", ...args], {
