@@ -1,0 +1,31 @@
+{
+  "name": "playwright_practice_API_project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "allure:generate": "node allure-run.mjs generate allure-results --clean -o allure-report",
+    "allure:open": "node allure-run.mjs open allure-report",
+    "allure:report": "pnpm allure:generate && pnpm allure:open",
+    "test:report": "pnpm test && pnpm allure:report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.2.2",
+      "onFail": "download"
+    }
+  },
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.1",
+    "allure-commandline": "^2.41.0",
+    "allure-playwright": "^3.9.0",
+    "dotenv": "^17.4.2"
+  }
+}
